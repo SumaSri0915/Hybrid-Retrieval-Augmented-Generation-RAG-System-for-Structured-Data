@@ -32,4 +32,5 @@ rag_pipeline.py – RAG integration (Sparse/Dense/Hybrid)
 
 ▶️ Run
 pip install -r requirements.txt
+
 python main.py
