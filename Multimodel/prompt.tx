@@ -1,0 +1,94 @@
+Task : To create a Synthetic Player Data RAG System with desktop UI using uploaded tabular data converted into row-wise natural language documents
+
+context:
+
+* Build a desktop application using Python
+* Run locally on laptop/PC
+* Workflow:
+
+  1. **Document Upload**:
+
+     * Allow user to upload tabular files (CSV, Excel, TXT, PDF, Word document)
+     * Optionally merge multiple datasets or process separately
+     * Provide drag & drop support and file selection buttons
+  2. **Data Extraction and Preview**:
+
+     * Read the uploaded tabular files into a DataFrame
+     * Generate a **preview of first 5–10 rows** in a table format within the UI
+     * Validate columns exist (Player, Team, Wins, Losses, Draws, Ranking, Position, Points)
+     * Optional toggle to show derived features (win rate, total matches) in preview
+     * Show error and prevent conversion if required columns are missing
+  3. **Row-wise Natural Language Document Conversion**:
+
+     * Manual button to convert table into row-wise documents after preview
+     * Example: "Alice from team Red is a Forward. She has 10 wins, 2 losses, 3 draws, is ranked 1, and has 33 points."
+     * Include derived features only if toggle is ON
+     * Display progress bars and messages during conversion
+  4. **Sparse/Dense/Hybrid Retriever + RAG**:
+
+     * User-selectable RAG type via dropdown (Sparse, Dense, Hybrid)
+     * Single unified pipeline dynamically switches based on selection
+     * Sparse: TF-IDF
+     * Dense: embeddings with semantic similarity
+     * Hybrid: combination of Sparse + Dense
+     * Use a **local LLM** to generate answers based on retrieved documents
+     * Embeddings stored in-memory (regenerated every session); optional persistent storage (pickle/JSON)
+  5. **Querying**:
+
+     * Independent queries only; no query history
+     * Input box for typing queries
+     * Optional toggle to display relevance/confidence scores (numeric or color-coded)
+     * Display generated answer from LLM at top
+     * Scrollable panel showing top N retrieved row-wise player documents
+     * Show "No relevant documents found" if no documents match
+
+ui:
+
+* Use Tkinter (or Tkinter + ttk) for GUI
+* Attractive, clean, and responsive interface
+* Tabbed interface:
+
+  * **Tab 1: Upload & Preview**
+
+    * File upload section with drag & drop support
+    * Button to merge multiple datasets
+    * Display file load status and number of documents generated
+    * Show **preview of first 5–10 rows** with optional derived features in a scrollable table
+    * Manual button to convert table into row-wise documents
+    * Light yellow background
+  * **Tab 2: Query**
+
+    * Input box for typing queries
+    * Button with search icon to submit query
+    * Scrollable results panel showing:
+
+      * Generated answer from LLM
+      * Retrieved row-wise player documents
+    * Light blue input panel, light green results panel
+  * **Tab 3: Settings/Options**
+
+    * Numeric input or slider for **chunk size** and **overlap**
+    * Toggle option for including derived features (win rate, total matches)
+    * Dropdown to select RAG type (Sparse, Dense, Hybrid)
+* Display **progress bars or messages** during:
+
+  * File upload
+  * Table to document conversion
+  * Query processing
+* Ensure results panel is scrollable for multiple retrieved documents
+* Buttons and inputs should have tooltips explaining their function
+
+arch:
+
+* main.py : entry point, initializes GUI and RAG pipeline
+* ui.py : Tkinter GUI, handles file upload, preview, merging, query input, and result display
+* data_processor.py :
+
+  * Reads uploaded tabular files (CSV, Excel, TXT, PDF, Word document)
+  * Generates row-wise natural language documents from DataFrame
+  * Optionally computes derived features
+* retriever.py : TF-IDF Sparse Retriever to fetch relevant documents
+* rag_pipeline.py : integrates retriever and local LLM to generate final answer (supports Sparse, Dense, Hybrid)
+* embeddings/ : stores persistent embeddings (pickle/JSON) across sessions
+* requirements.txt : lists dependencies (scikit-learn, torch, transformers, sentence-transformers, numpy, pandas, Tkinter, PyPDF2, python-docx, openpyxl)
+* readme.md : describes setup, workflow, running instructions, and usage

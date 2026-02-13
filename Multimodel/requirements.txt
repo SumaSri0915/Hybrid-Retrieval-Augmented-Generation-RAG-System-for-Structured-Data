@@ -1,0 +1,10 @@
+pandas
+openpyxl
+scikit-learn
+sentence-transformers
+transformers
+torch
+PyPDF2
+python-docx
+numpy
+tqdm

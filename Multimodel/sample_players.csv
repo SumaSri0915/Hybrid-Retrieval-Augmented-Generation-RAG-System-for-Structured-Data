@@ -1,0 +1,11 @@
+Player,Team,Wins,Losses,Draws,Ranking,Position,Points
+Alice,Red,10,2,3,1,Forward,33
+Bob,Blue,8,5,2,3,Midfielder,26
+Charlie,Red,12,1,2,2,Defender,38
+Diana,Green,7,7,1,5,Goalkeeper,22
+Eve,Blue,15,0,0,1,Forward,45
+Frank,Green,5,10,0,10,Midfielder,15
+Grace,Red,9,4,2,4,Defender,29
+Hank,Blue,11,3,1,2,Midfielder,34
+Ivy,Green,6,8,1,8,Forward,19
+Jack,Red,4,11,0,12,Goalkeeper,12
